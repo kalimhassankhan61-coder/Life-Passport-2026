@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", cursive;
+
+  --color-mat: #477c5a;
+  --color-mat-dark: #2f5a3f;
+  --color-navy-cover: #2c3e75;
+  --color-navy-deep: #182756;
+  --color-cream: #f4efe3;
+  --color-cream-deep: #e8e0cf;
+  --color-ink: #1c1b18;
+  --color-coral: #ef6067;
+  --color-cobalt: #4255f5;
+  --color-gold: #f4cb4c;
+  --color-mint: #5ecba1;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #dbe4ee;
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Tactile paper grain overlay */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(28, 27, 24, 0.045) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(120, 100, 70, 0.035) 0.5px, transparent 0.5px),
+    linear-gradient(135deg, rgba(255, 252, 245, 0.25), rgba(220, 210, 190, 0.14));
+  background-size: 18px 18px, 11px 11px, 100% 100%;
+  background-position: 0 0, 5px 7px, 0 0;
+}
+
+/* Speckled risograph color page texture */
+.riso-speckle {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.14) 0.75px, transparent 0.75px),
+    radial-gradient(rgba(0, 0, 0, 0.07) 0.65px, transparent 0.65px);
+  background-size: 22px 22px, 13px 13px;
+  background-position: 0 0, 6px 9px;
+}
+
+/* Deep navy pebbled leather passport cover blended for cool winter daylight & warm porch glow */
+.leather-cover {
+  background-color: #24335e;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.26'/%3E%3C/svg%3E"),
+    linear-gradient(132deg, rgba(255, 200, 128, 0.14) 0%, rgba(92, 114, 174, 0.12) 34%, rgba(16, 28, 56, 0.44) 100%);
+  background-size: 150px 150px, 100% 100%;
+  box-shadow: inset 1px 1px 0 rgba(255, 224, 178, 0.2), inset -2px -2px 6px rgba(10, 18, 40, 0.45);
+}
+
+/* Subtle 35mm grain texture unifying background photo and book without expensive SVG turbulence */
+.scene-film-grain {
+  background-image:
+    radial-gradient(rgba(255, 252, 245, 0.04) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(20, 32, 52, 0.045) 0.6px, transparent 0.6px);
+  background-size: 9px 9px, 13px 13px;
+  background-position: 0 0, 4px 5px;
+}
+
+/* Winter color-grading tone unifying the book's ink and cream paper with the cabin light & overcast snow */
+.book-winter-grade {
+  filter: none;
+}
+
+/* Soft snow-light sheen across the book edges so it feels physically seated in the yard */
+.book-env-lighting {
+  background:
+    linear-gradient(
+      142deg,
+      rgba(255, 200, 128, 0.08) 0%,
+      rgba(255, 224, 184, 0.025) 28%,
+      rgba(110, 146, 192, 0.04) 62%,
+      rgba(28, 52, 88, 0.14) 100%
+    );
+}
+
+.book-env-frost-rim {
+  background:
+    radial-gradient(ellipse at 50% 96%, rgba(232, 242, 255, 0.18) 0%, transparent 48%),
+    radial-gradient(ellipse at 12% 10%, rgba(255, 212, 150, 0.1) 0%, transparent 42%);
+}
+
+/* Dotted vertical margin brand mark */
+.dot-matrix-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.22em;
+}
+
+/* Cutting mat subtle surface grain */
+.cutting-mat-surface {
+  background-color: #467d59;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.03) 0.6px, transparent 0.6px),
+    radial-gradient(rgba(0, 0, 0, 0.045) 0.7px, transparent 0.7px),
+    radial-gradient(circle at 30% 25%, rgba(114, 178, 134, 0.28), transparent 55%),
+    radial-gradient(circle at 75% 80%, rgba(22, 62, 38, 0.34), transparent 58%);
+  background-size: 7px 7px, 11px 11px, 100% 100%, 100% 100%;
+}
+
+/* Postage stamp perforated border */
+.postage-stamp {
+  background-image: radial-gradient(circle at 4px 4px, transparent 2px, currentColor 2px);
+  box-shadow: 0 4px 10px -2px rgba(24, 20, 14, 0.2);
+}
+
+.postage-edge {
+  border: 2px dashed rgba(255, 255, 255, 0.75);
+  box-shadow: 0 5px 12px -4px rgba(0, 0, 0, 0.22);
+}
+
+/* Soft realistic page-spine shading */
+.spine-shadow-left {
+  background: linear-gradient(
+    to left,
+    rgba(22, 20, 18, 0.24) 0%,
+    rgba(22, 20, 18, 0.08) 4%,
+    rgba(22, 20, 18, 0.015) 11%,
+    transparent 18%
+  );
+}
+
+.spine-shadow-right {
+  background: linear-gradient(
+    to right,
+    rgba(22, 20, 18, 0.22) 0%,
+    rgba(22, 20, 18, 0.07) 4%,
+    rgba(22, 20, 18, 0.015) 11%,
+    transparent 18%
+  );
+}
+
+/* Subtle halftone portrait overlay */
+.halftone-grid {
+  background-image: radial-gradient(currentColor 1.15px, transparent 1.15px);
+  background-size: 5px 5px;
+}
+
+/* Scalloped gold renewal seal */
+.gold-seal {
+  background: conic-gradient(
+    from 15deg,
+    #f6d55c,
+    #d49b24,
+    #fae17d,
+    #b98014,
+    #f2cb4c,
+    #cf941e,
+    #fae384,
+    #f6d55c
+  );
+}
+
+/*react-pageflip overrides for crisp shadow and corner radii*/
+.passport-flipbook {
+  user-select: none;
+}
+
+.passport-flipbook .stf__wrapper {
+  overflow: visible !important;
+}
+
+.passport-page {
+  overflow: hidden;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+}
+
+/* Gentle drifting snowfall animation */
+@keyframes snow-drift-fall {
+  0% {
+    transform: translate3d(0, -4vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 16px), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 16px) * -0.45), 108vh, 0);
+  }
+}
+
+.snow-flake {
+  animation-name: snow-drift-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* Subtle realistic wildlife motion for photorealistic roaming friend animals */
+@keyframes wildlife-breathe {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  50% { transform: scaleY(1.018) scaleX(0.996); }
+}
+
+@keyframes wildlife-step-bob {
+  0%, 100% { transform: translate3d(0, 0px, 0) rotate(0deg); }
+  25% { transform: translate3d(0, -3.5px, 0) rotate(-0.8deg); }
+  50% { transform: translate3d(0, 0.5px, 0) rotate(0.4deg); }
+  75% { transform: translate3d(0, -3px, 0) rotate(0.7deg); }
+}
+
+@keyframes wildlife-hop-bob {
+  0%, 100% { transform: translate3d(0, 0px, 0) rotate(0deg); }
+  40% { transform: translate3d(0, -8px, 0) rotate(-2.5deg); }
+  70% { transform: translate3d(0, -2px, 0) rotate(1.2deg); }
+}
+
+@keyframes wildlife-glide-bob {
+  0%, 100% { transform: translate3d(0, 0px, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -6px, 0) rotate(-1.8deg); }
+}
+
+@keyframes wildlife-alert-look {
+  0%, 34%, 72%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
+  48%, 58% { transform: rotate(-1.6deg) translate3d(0, -1px, 0); }
+  84%, 92% { transform: rotate(1.4deg) translate3d(0, -0.5px, 0); }
+}
+
+@keyframes wildlife-window-glow {
+  0%, 100% { opacity: 0.62; transform: scale(1); }
+  50% { opacity: 0.88; transform: scale(1.07); }
+}
+
+.wildlife-breathe { animation: wildlife-breathe 4.4s ease-in-out infinite; transform-origin: bottom center; }
+.wildlife-step-bob { animation: wildlife-step-bob 1.15s ease-in-out infinite; transform-origin: bottom center; }
+.wildlife-hop-bob { animation: wildlife-hop-bob 0.95s ease-in-out infinite; transform-origin: bottom center; }
+.wildlife-glide-bob { animation: wildlife-glide-bob 2.2s ease-in-out infinite; transform-origin: center; }
+.wildlife-alert-look { animation: wildlife-alert-look 6.8s ease-in-out infinite; transform-origin: bottom center; }
+.wildlife-window-glow { animation: wildlife-window-glow 5.2s ease-in-out infinite; }
+
+.wildlife-grade {
+  filter: saturate(0.84) brightness(0.91) contrast(0.98) sepia(0.06) hue-rotate(-2deg);
+}
+
+.wildlife-grade-warm {
+  filter: saturate(0.88) brightness(0.94) contrast(0.99) sepia(0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transition-all,
+  .transition-transform,
+  .transition-opacity {
+    transition-duration: 0.01ms !important;
+  }
+  .snow-flake {
+    animation: none !important;
+    display: none;
+  }
+  .wildlife-breathe,
+  .wildlife-step-bob,
+  .wildlife-hop-bob,
+  .wildlife-glide-bob,
+  .wildlife-alert-look,
+  .wildlife-window-glow {
+    animation: none !important;
+  }
+}
+
+/* Subtle scrollbar for index drawer */
+.slim-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.slim-scroll::-webkit-scrollbar-thumb {
+  background: rgba(28, 27, 24, 0.22);
+  border-radius: 9999px;
+}

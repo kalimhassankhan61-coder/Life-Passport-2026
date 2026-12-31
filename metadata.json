@@ -1,0 +1,6 @@
+{
+  "name": "Life Passport 2026 — Saba Kalim",
+  "description": "An interactive 3D flipbook passport capturing Saba Kalim's 2026 memories, stamps, milestones, seven close friends, group photo wall, and 2027 goals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
